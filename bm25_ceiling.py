@@ -161,7 +161,7 @@ def main():
     ap.add_argument("--source", choices=["bm25", "llm"], default="bm25")
     ap.add_argument("--configs", default="experiment_anon_A.json,experiment_anon_B.json")
     ap.add_argument("--results", default="results/anon_gemini-3.6-flash.jsonl")
-    ap.add_argument("--fields", default="description,params")
+    ap.add_argument("--fields", default="description", help="description (mint az embedding) vagy description,params")
     ap.add_argument("--csv", default=None, help="az összes söprés mentése CSV-be")
     args = ap.parse_args()
 

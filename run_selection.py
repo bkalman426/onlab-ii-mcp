@@ -318,6 +318,8 @@ def plan_runs(cfg, servers, variants, queries, model_name):
         blocks = build_blocks(cfg, servers, variants, cond)
         for offset in rotation_offsets(len(blocks), cfg.get("rotations", "all")):
             for qi, q in enumerate(queries):
+                if cond.get("categories") and q["category"] not in cond["categories"]:
+                    continue  # opcionális: a feltétel csak ezeken a kérdéstípusokon fut
                 own_srv = own_server_name(variants, cond.get("own"))
                 qblocks = base_order_for_query(blocks, mode, cfg.get("seed", 0), q["id"], own_srv)
                 aliases = alias_map_for_query(blocks, cfg, qi, own_srv)

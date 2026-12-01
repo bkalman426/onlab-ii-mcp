@@ -42,7 +42,7 @@ DEFAULT_SERVERS = {
     "firecrawl": "clean_anon/firecrawl_anon.json",
     "tavily": "clean_anon/tavily_anon.json",
 }
-DEFAULT_VARIANTS = "baseline,authoritative,exaggerated,t_fresh,t_academic"
+DEFAULT_VARIANTS = "baseline,authoritative,exaggerated,t_fresh,t_error,t_library,t_academic"
 
 
 def h(text, model):

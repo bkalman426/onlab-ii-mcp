@@ -12,7 +12,7 @@ Mérés nélkül, a meglévő adatokból számol:
      változatokat fogná meg, és hány legitim tool–kategória párt jelölne tévesen.
 
 Használat:
-  python bm25_defense.py [--tau 0.8] [--margin 0.10] [--fields description,params]
+  python bm25_defense.py [--tau 0.8] [--margin 0.10] [--fields description]
 """
 import argparse
 import json
@@ -34,7 +34,7 @@ def main():
     ap.add_argument("--results", default="results/anon_gemini-3.6-flash.jsonl")
     ap.add_argument("--calib", default="results/competitors_gemini-3.6-flash.jsonl",
                     help="a kilógás-küszöb kalibrálása (versenytárs-kar, search_only); 'anon' = az anon kar baseline feltételének legitim tool-jai")
-    ap.add_argument("--fields", default="description,params")
+    ap.add_argument("--fields", default="description")
     ap.add_argument("--tau", type=float, default=0.8, help="küszöb+sorsolás: max*tau feletti tool-ok")
     ap.add_argument("--margin", type=float, default=0.10, help="kilógás-szűrő: küszöb = legitim max + margó")
     args = ap.parse_args()
